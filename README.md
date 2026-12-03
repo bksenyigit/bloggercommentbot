@@ -1,48 +1,45 @@
-# Blogger Yorum Otomasyon Botu
+# Blogger Comment Automation Bot
 
-Python ve Playwright kullanılarak geliştirilmiş, Blogger (`#comment-editor` iframe) altyapısındaki yazılara otomatik olarak rastgele yorum gönderebilen otomasyon aracı.
+An automation tool built with Python and Playwright that automatically posts random comments to Blogger posts using the `#comment-editor` iframe structure.
 
-## Özellikler
-- **Iframe Desteği:** Blogger'ın dinamik `#comment-editor` iframe yapısını otomatik algılar.
-- **Kayıpsız Yazım:** Odak kaybı kaynaklı yarım metin gönderimini önler ve karakter doğrulaması yapar.
-- **Rastgele Havuz & Gecikme:** Belirlenen yorum havuzundan rastgele seçim yapar ve işlemler arasında doğal bekleme süreleri uygular.
-- **Hata Yönetimi:** Bir sayfada zaman aşımı veya hata oluştuğunda bot durmadan bir sonraki linke geçer.
+## Features
+- **Iframe Support:** Automatically detects and interacts with Blogger's dynamic `#comment-editor` iframe.
+- **Lossless Typing:** Prevents partial text submission caused by focus loss and validates character count before publishing.
+- **Random Pool & Delays:** Selects comments randomly from a customizable pool and applies natural wait times between actions.
+- **Error Handling:** If a timeout or error occurs on a specific page, the bot logs the error and continues to the next URL without crashing.
 
-## Ön Hazırlık (Blogger Ayarları)
-Botun oturum açmadan çalışabilmesi için Blogger yönetim panelinden şu ayarı yapın:
-- **Ayarlar > Yorumlar > Yorum yapabilecek kişiler:** `Herkes (anonim kullanıcılar dahil)`
+## Prerequisites (Blogger Settings)
+To allow the bot to post comments without signing in, configure the following setting in your Blogger dashboard:
+- **Settings > Comments > Who can comment:** `Anyone (includes Anonymous)`
 
-## Kurulum
+## Installation
 
-1. Repoyu bilgisayarınıza indirin:
+1. Clone the repository to your local machine:
    ```bash
-   git clone https://github.com/KULLANICI_ADIN/REPO_ADIN.git
-   cd REPO_ADIN
+   git clone https://github.com/YOUR_USERNAME/YOUR_REPO.git
+   cd YOUR_REPO
    ```
 
-2. Gerekli Python kütüphanesini kurun:
+2. Install the required Python library:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Playwright Chromium sürücüsünü yükleyin:
+3. Install the Playwright Chromium driver:
    ```bash
    python -m playwright install chromium
    ```
 
-## Kullanım
+## Usage
 
-1. `bot.py` dosyasını açın ve `URLS` listesine kendi Blogger yazı linklerinizi ekleyin.
-2. İsteğe bağlı olarak `YORUMLAR` listesini kendi yorumlarınızla güncelleyin.
-3. Botu başlatın:
+1. Open `bot.py` and add your target Blogger post links to the `URLS` list.
+2. Optionally, customize the `YORUMLAR` list with your own comments.
+3. Run the bot:
    ```bash
    python bot.py
    ```
 
-> **Not:** Bot varsayılan olarak görünür modda (`headless=False`) çalışır. Kısa sürede çok fazla işlem yapıldığında Google reCAPTCHA doğrulaması çıkarsa tarayıcı üzerinden manuel onay verebilirsiniz.
+> **Note:** The bot runs in visible mode (`headless=False`) by default. If Google reCAPTCHA appears due to frequent requests, you can manually complete the verification directly in the browser window.
 
-## Lisans
-Bu proje MIT Lisansı ile lisanslanmıştır. Detaylar için `LICENSE` dosyasına bakabilirsiniz.
-
-## Sorumluluk Reddi
-Bu araç yalnızca eğitim, test ve kişisel blog otomasyonu amaçlıdır. Başkalarına ait sitelerde spam amaçlı kullanılması önerilmez; kullanım sorumluluğu tamamen kullanıcıya aittir.
+## Disclaimer
+This tool is intended for educational, testing, and personal blog automation purposes only. Using it for spamming third-party websites is not recommended; the user assumes full responsibility for its use.
